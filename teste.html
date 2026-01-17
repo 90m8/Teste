@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Rádio Web</title>
+
+<style>
+body {
+  background: #0f0f0f;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.player {
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  text-align: center;
+}
+
+button {
+  background: #5865F2;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+  <h2>📻 Rádio Web</h2>
+  <p id="musicName">Parado</p>
+  <button onclick="togglePlay()">Play / Pause</button>
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+const musics = [
+  "musics/music1.mp3",
+  "musics/music2.mp3",
+  "musics/music3.mp3"
+];
+
+let current = 0;
+const audio = document.getElementById("audio");
+const musicName = document.getElementById("musicName");
+
+audio.src = musics[current];
+
+audio.onended = () => {
+  current = (current + 1) % musics.length;
+  audio.src = musics[current];
+  audio.play();
+  updateName();
+};
+
+function togglePlay() {
+  if (audio.paused) {
+    audio.play();
+    updateName();
+  } else {
+    audio.pause();
+  }
+}
+
+function updateName() {
+  musicName.textContent = musics[current].split("/").pop();
+}
+
+/* 🔴 PAUSA AUTOMÁTICA QUANDO SAIR DA ABA */
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    audio.pause();
+  }
+});
+
+/* 🔴 PAUSA QUANDO O NAVEGADOR PERDE FOCO */
+window.addEventListener("blur", () => {
+  audio.pause();
+});
+</script>
+
+</body>
+</html>
