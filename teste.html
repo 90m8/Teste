@@ -1,39 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>Rádio Web</title>
-
+<meta charset="utf-8">
+<title>Fuga</title>
 <style>
-body {
-  background: #0f0f0f;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+  body{margin:0;background:#1111a1;font-family:monospace;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden}
+  #q{position:absolute;width:40px;height:40px;background:#ff0;cursor:pointer}
+  #s{position:fixed;top:8px;right:12px;font-size:18px}
+</style>
+</head>
+<body>
+<div id="s">Recorde: <span id="r">0</span></div>
+<div id="q"></div>
+<script>
+const q=document.getElementById('q'),r=document.getElementById('r');
+let rec=+localStorage.rec||0,atual=0;
+r.textContent=rec;
+function move(){
+  q.style.left=Math.random()*(innerWidth-40)+'px';
+  q.style.top=Math.random()*(innerHeight-40)+'px';
 }
-
-.player {
-  background: #1c1c1c;
-  padding: 20px;
-  border-radius: 12px;
-  width: 300px;
-  text-align: center;
-}
-
-button {
-  background: #5865F2;
-  border: none;
-  padding: 10px 20px;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-button:hover {
+q.onclick=function(){
+  atual++;
+  if(atual>rec){rec=atual;localStorage.rec=rec;r.textContent=rec;}
+  move();
+};
+move();
+setInterval(move,1200);
+</script>
+</body>
+</html>
   opacity: 0.9;
 }
 </style>
